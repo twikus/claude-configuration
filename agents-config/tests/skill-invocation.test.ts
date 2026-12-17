@@ -102,6 +102,12 @@ describe("apex workflow", () => {
 		]);
 	});
 
+	// A personal skill wins over a project skill of the same name, so the global
+	// apex must hand over to the project's own apex (NowStack SaaS ships one).
+	it("defers to the project's own apex", () => {
+		expect((byName.get("apex") as Skill).body).toContain(".agents/skills/apex/SKILL.md");
+	});
+
 	// The orchestrators are user entry points: they are never called by another
 	// skill, so they stay user-only.
 	it("keeps the entry points user-only", () => {

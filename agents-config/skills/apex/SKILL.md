@@ -5,6 +5,10 @@ argument-hint: "[-a] [-v] [-x] <request>"
 disable-model-invocation: true
 ---
 
+## Project apex first
+
+Before anything else, look for a project apex at the root of the current repository: `.agents/skills/apex/SKILL.md` or `.claude/skills/apex/SKILL.md`. If one exists and it is not this file, read it and run that workflow instead, with the same arguments and flags. It knows the project's stack and flags (NowStack SaaS adds `-s`, `-t`, `-b`, `-pr`...). Use the steps below only when the project has no apex of its own.
+
 Run the APEX workflow by calling its skills in this order:
 
 1. `$analyze`

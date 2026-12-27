@@ -40,6 +40,7 @@ copies them to `~/.claude/mods/`, and `settings.json` enables them with
 | `agent4everything` | Links every `.agents/skills` skill (global and per project) into `.claude/skills` without duplicating existing ones. |
 | `aiblueprint` | Usage band above the prompt: session context and cost, 5-hour and weekly limits with pace and reset time. The ⚙ chip toggles each part. It also seeds the statusline's limits cache. |
 | `portly-ports` | Shows Portly's running ports in the status line; `/portly-ports` toggles it. Stays silent when Portly is not installed. |
+| `safe-command` | Asks before any `rm -rf`: **Move to Trash instead** (rewrites it with `trash`), **Cancel** (Claude is told it may not), or **Run anyway**. Denies it when nobody can answer (`claude -p`). |
 | `cache-line` | Prompt-cache meter above the prompt (hit rate, countdown, prompt size); `/cache` opens the per-turn table. MIT, by claude-code-templates. |
 
 Each mod ships `.claude-plugin/plugin.json`, `hooks/`, and its `types/` contract when it has one. Run
@@ -52,6 +53,6 @@ Each mod ships `.claude-plugin/plugin.json`, `hooks/`, and its `types/` contract
 | Script | Wired as | Purpose |
 | --- | --- | --- |
 | `statusline` | `statusLine` | Git, session, context and usage limits in the Claude Code statusline. |
-| `command-validator` | `hooks.PreToolUse` on `Bash` | Denies `rm -rf` (use `trash`), asks before `sudo`, `su`, `chmod`, `chown`, `dd`, `mkfs`, `fdisk`. Events are logged to `command-validator/data/security.log`. |
+| `command-validator` | `hooks.PreToolUse` on `Bash` | Asks before `sudo`, `su`, `chmod`, `chown`, `dd`, `mkfs`, `fdisk` (`rm -rf` is the `safe-command` mod's). Events are logged to `command-validator/data/security.log`. |
 
 Run `bun test command-validator` from `~/.claude/scripts` after editing the validator.

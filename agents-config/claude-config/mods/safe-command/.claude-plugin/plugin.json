@@ -1,0 +1,8 @@
+{
+  "name": "safe-command",
+  "version": "0.3.0",
+  "description": "Asks before rm -rf only: move to Trash instead, cancel (Claude is told it may not), or run anyway.",
+  "author": {
+    "name": "Melvyn"
+  }
+}

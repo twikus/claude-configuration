@@ -32,26 +32,11 @@ describe("CommandValidator", () => {
 		}
 	});
 
-	describe("Commands that MUST be DENIED (action: deny) - rm -rf ONLY", () => {
-		const deniedCommands = [
-			"rm -rf /",
-			"rm -rf folder",
-			"rm -rf .",
-			"rm -rf /tmp/test",
-			"rm -fr folder",
-			"rm -r -f folder",
-			"rm -f -r folder",
-			"rm -rf /Users/test/.claude/skills",
-			"mkdir test && rm -rf test",
-		];
-
-		for (const command of deniedCommands) {
-			it(`should DENY: ${command}`, () => {
-				const result = validator.validate(command);
-				expect(result.isValid).toBe(false);
-				expect(result.action).toBe("deny");
-				expect(result.severity).toBe("CRITICAL");
-				expect(result.violations[0]).toContain("rm -rf is forbidden");
+	// rm -rf is the safe-command mod's: it asks Move to Trash / Cancel / Run anyway before this hook.
+	describe("rm -rf is left to the safe-command mod (action: allow)", () => {
+		for (const command of ["rm -rf folder", "rm -fr folder", "rm -r -f folder", "mkdir test && rm -rf test"]) {
+			it(`should ALLOW: ${command}`, () => {
+				expect(validator.validate(command).action).toBe("allow");
 			});
 		}
 	});

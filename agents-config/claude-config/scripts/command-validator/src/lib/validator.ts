@@ -27,15 +27,6 @@ export class CommandValidator {
 			return result;
 		}
 
-		// rm -rf → DENY (blocked completely)
-		if (this.containsRmRf(command)) {
-			result.isValid = false;
-			result.severity = "CRITICAL";
-			result.violations.push("rm -rf is forbidden - use trash instead");
-			result.action = "deny";
-			return result;
-		}
-
 		// Other dangerous commands → ASK (ask for permission)
 		const dangerousCmd = this.containsDangerousCommand(command);
 		if (dangerousCmd) {
@@ -47,23 +38,6 @@ export class CommandValidator {
 		}
 
 		return result;
-	}
-
-	containsRmRf(command: string): boolean {
-		// Check for rm -rf in any form (rm -rf, rm -fr, rm -r -f, etc.)
-		const rmRfPatterns = [
-			/\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*|-[a-zA-Z]*f[a-zA-Z]*r[a-zA-Z]*)\s/i,
-			/\brm\s+-r\s+-f\s/i,
-			/\brm\s+-f\s+-r\s/i,
-		];
-
-		for (const pattern of rmRfPatterns) {
-			if (pattern.test(command)) {
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	containsDangerousCommand(command: string): string | null {

@@ -20,8 +20,10 @@ Name each variant by its direction (`Quiet`, `Editorial`, `Dense`). Go to five o
 
 Before a variant enters the picker it must clear this floor: accessible name, keyboard parity, visible focus, no clip at 320px, no meaning on color alone. Drop a direction that can only work by breaking it.
 
-Host on the page that will contain the piece, with real chrome, neighbours, and product-shaped content. Select with `?variant=<name>`. Open `picker.md` for the picker spec. Render one variant at a time, full size. If no page can host it, one self-contained HTML file with the same picker.
+Host on the page that will contain the piece, with real chrome, neighbours, and product-shaped content. Select with `?variant=<name>`. Use the ready-made bar and its preview server, described in `picker.md`; never build another picker. Render one variant at a time, full size. If no page can host it, one self-contained HTML file served the same way.
 
-Flip through every variant first. Return a tradeoffs table (axis position, right when, costs). Say where the picker is running, which key flips it, and which width you judged at. Never mark a favourite. If asked directly, answer from usage frequency and product personality. On a choice, ship that variant in place, then delete the others and the harness. Asked for another round, keep the harness and pick new positions. Until promotion, the harness never imports from production and production never imports from the harness.
+Flip through every variant first. Return a tradeoffs table (axis position, right when, costs). Give the link of the preview, which key flips it, and which width you judged at. Never mark a favourite. If asked directly, answer from usage frequency and product personality. On a choice, read `<config>.choice.json`, ship that variant in place, then delete the others and the harness. Asked for another round, keep the harness and pick new positions. Until promotion, the harness never imports from production and production never imports from the harness.
+
+When the user likes the piece and wants to tune its spacing, sizes or colors by hand, use `variant-edit`; add its `groups` to the same config when they want both.
 
 Do not review existing UI; that is `better` or `interface-review`.

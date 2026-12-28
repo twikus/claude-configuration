@@ -1,0 +1,9 @@
+interface:
+  display_name: "Variant Edit"
+  short_description: "Tune one component live, then ship its values"
+  icon_small: "./assets/codex-icon.svg"
+  icon_large: "./assets/codex-icon.svg"
+  brand_color: "#8B5CF6"
+  default_prompt: "Use $variant-edit to tune this component by hand on its real page."
+policy:
+  allow_implicit_invocation: true

@@ -4,7 +4,7 @@ The bar that flips variants is one ready-made file, `assets/variant-bar.js`. It 
 
 It gives, without any code: variant names with the active one on white, a grip to dock it on any edge, the original on one key, a violet **Choose** button, a round button once hidden (`⌥⇧V`). Left and right arrows step, number keys jump, `?variant=<id>` in the URL is the source of truth. It speaks the page's language (French or English).
 
-With `groups` in the config it also opens a settings panel that edits each CSS value live. That is the `variant-edit` skill, whose `config.md` holds the full config format.
+With `groups` in the config it also opens a settings panel that edits each CSS value live. [config.md](config.md) holds the full format.
 
 ## Two ways to feed it
 

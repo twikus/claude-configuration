@@ -1,5 +1,10 @@
 # Claude Code Config Changelog
 
+## [2026-12-28] - Variant bar and live settings
+
+### Updated Skills
+- `skills/variant/` - One ready-made bar (`assets/variant-bar.js`) and a preview server (`scripts/serve.mjs`) replace the picker each run had to build; **Choose** saves the decision to a file. A live settings panel also tunes one component by hand (spacing, sizes, radius, colors, type)
+
 ## [2026-09-25] - APEX stage orchestration guard
 
 ### Updated Skills
